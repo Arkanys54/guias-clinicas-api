@@ -1,0 +1,1250 @@
+diff --git a/C:\Users\userx\Documents\Trabajo Propuesta\prototipo guias clinicas\Backend1\GuiasClinicasAPI\Examples\algoritmo-candidemia.json b/C:\Users\userx\Documents\Trabajo Propuesta\prototipo guias clinicas\Backend1\GuiasClinicasAPI\Examples\algoritmo-candidemia.json
+new file mode 100644
+--- /dev/null
++++ b/C:\Users\userx\Documents\Trabajo Propuesta\prototipo guias clinicas\Backend1\GuiasClinicasAPI\Examples\algoritmo-candidemia.json
+@@ -0,0 +1,1245 @@
++{
++  "clave": "candidemia-diagnostico-tratamiento",
++  "nombre": "Diagnostico y Tratamiento Inicial de Candidemia",
++  "descripcion": "Algoritmo clinico orientado a sospecha, clasificacion diagnostica, tratamiento inicial, control del foco y seguimiento de candidemia.",
++  "versionClave": "v1",
++  "numeroVersion": 1,
++  "estado": "borrador",
++  "categoriaClave": "infectologia",
++  "evidenciaRef": "Global guideline for the diagnosis and management of candidemia (PDF local)",
++  "nodoInicioClave": "factores_riesgo_candidemia",
++  "variablesIniciales": [],
++  "nodos": [
++    {
++      "type": "multi_choice",
++      "clave": "factores_riesgo_candidemia",
++      "nombre": "Factores de riesgo",
++      "descripcion": "Carga los principales factores de sospecha clinica.",
++      "ordenVisual": 1,
++      "posicion": { "x": 72, "y": 72 },
++      "esTerminal": false,
++      "tituloPregunta": "Marca los factores de riesgo presentes para candidemia",
++      "textoAyuda": "Si no hay ninguno, puedes continuar sin seleccionar opciones.",
++      "permiteSinSeleccion": true,
++      "minSelecciones": 0,
++      "maxSelecciones": 3,
++      "etiquetaBotonContinuar": "Calcular riesgo",
++      "nodoSiguienteClave": "calculo_riesgo_candidemia",
++      "opciones": [
++        {
++          "valor": "uci",
++          "etiqueta": "Paciente en UCI",
++          "descripcion": "Estancia en cuidados intensivos.",
++          "nodoDestinoClave": ""
++        },
++        {
++          "valor": "cateter_central",
++          "etiqueta": "Cateter venoso central",
++          "descripcion": "Portador actual de acceso venoso central.",
++          "nodoDestinoClave": ""
++        },
++        {
++          "valor": "antibioticos_prolongados",
++          "etiqueta": "Antibioticos prolongados",
++          "descripcion": "Uso reciente o prolongado de antibioticos de amplio espectro.",
++          "nodoDestinoClave": ""
++        }
++      ]
++    },
++    {
++      "type": "computed",
++      "clave": "calculo_riesgo_candidemia",
++      "nombre": "Calculo de riesgo",
++      "descripcion": "Convierte los factores clinicos en una salida de riesgo.",
++      "ordenVisual": 2,
++      "posicion": { "x": 372, "y": 72 },
++      "esTerminal": false,
++      "nodoSiguienteClave": "salida_riesgo_candidemia",
++      "asignaciones": [
++        {
++          "nombreVariable": "risk_score",
++          "tipo": "integer",
++          "operacion": "set",
++          "valor": "0",
++          "descripcion": "Puntaje inicial de riesgo.",
++          "orden": 1
++        },
++        {
++          "nombreVariable": "risk_score",
++          "tipo": "integer",
++          "operacion": "add",
++          "valor": "1",
++          "descripcion": "Suma un punto por paciente en UCI.",
++          "orden": 2,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_includes",
++            "nodoClave": "factores_riesgo_candidemia",
++            "variableContexto": "",
++            "valor": "uci",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "nombreVariable": "risk_score",
++          "tipo": "integer",
++          "operacion": "add",
++          "valor": "1",
++          "descripcion": "Suma un punto por cateter venoso central.",
++          "orden": 3,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_includes",
++            "nodoClave": "factores_riesgo_candidemia",
++            "variableContexto": "",
++            "valor": "cateter_central",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "nombreVariable": "risk_score",
++          "tipo": "integer",
++          "operacion": "add",
++          "valor": "1",
++          "descripcion": "Suma un punto por antibioticos prolongados.",
++          "orden": 4,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_includes",
++            "nodoClave": "factores_riesgo_candidemia",
++            "variableContexto": "",
++            "valor": "antibioticos_prolongados",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "nombreVariable": "risk_level",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "bajo",
++          "descripcion": "Riesgo clinico bajo por defecto.",
++          "orden": 5
++        },
++        {
++          "nombreVariable": "risk_level",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "medio",
++          "descripcion": "Riesgo clinico medio si hay un factor.",
++          "orden": 6,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              {
++                "kind": "predicate",
++                "operacion": "context_gte",
++                "nodoClave": "",
++                "variableContexto": "risk_score",
++                "valor": "1",
++                "valores": [],
++                "valorNumerico": 1,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "predicate",
++                "operacion": "context_lte",
++                "nodoClave": "",
++                "variableContexto": "risk_score",
++                "valor": "1",
++                "valores": [],
++                "valorNumerico": 1,
++                "valorBooleano": null,
++                "valorFecha": null
++              }
++            ]
++          }
++        },
++        {
++          "nombreVariable": "risk_level",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "alto",
++          "descripcion": "Riesgo clinico alto si hay dos o mas factores.",
++          "orden": 7,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_gte",
++            "nodoClave": "",
++            "variableContexto": "risk_score",
++            "valor": "2",
++            "valores": [],
++            "valorNumerico": 2,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        }
++      ]
++    },
++    {
++      "type": "info",
++      "clave": "salida_riesgo_candidemia",
++      "nombre": "Salida de riesgo",
++      "descripcion": "Muestra la clasificacion inicial antes de pasar a diagnostico.",
++      "ordenVisual": 3,
++      "posicion": { "x": 672, "y": 72 },
++      "esTerminal": false,
++      "titulo": "Estimacion inicial de riesgo",
++      "subtitulo": "La salida usa solo los factores clinicos cargados en este primer paso.",
++      "bloques": [
++        {
++          "tipo": "titulo",
++          "contenido": "Clasificacion clinica"
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Riesgo bajo: con los factores cargados, la sospecha es baja y debe apoyarse en microbiologia y reevaluacion clinica.",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_equals",
++            "nodoClave": "",
++            "variableContexto": "risk_level",
++            "valor": "bajo",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          },
++          "orden": 1
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Riesgo medio: continua con pruebas diagnosticas y reevaluacion estrecha del paciente.",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_equals",
++            "nodoClave": "",
++            "variableContexto": "risk_level",
++            "valor": "medio",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          },
++          "orden": 2
++        },
++        {
++          "tipo": "alerta",
++          "contenido": "Riesgo alto: prioriza busqueda microbiologica y valora inicio precoz de tratamiento segun estabilidad clinica.",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_equals",
++            "nodoClave": "",
++            "variableContexto": "risk_level",
++            "valor": "alto",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          },
++          "orden": 3
++        }
++      ],
++      "accion": {
++        "etiqueta": "Continuar a diagnostico",
++        "accion": "next",
++        "nodoDestinoClave": "evidencia_diagnostica"
++      }
++    },
++    {
++      "type": "multi_choice",
++      "clave": "evidencia_diagnostica",
++      "nombre": "Soporte diagnostico",
++      "descripcion": "Selecciona las pruebas positivas disponibles.",
++      "ordenVisual": 4,
++      "posicion": { "x": 972, "y": 72 },
++      "esTerminal": false,
++      "tituloPregunta": "Selecciona las pruebas positivas disponibles",
++      "textoAyuda": "Si ninguna es positiva o ninguna esta disponible, puedes continuar sin seleccionar.",
++      "permiteSinSeleccion": true,
++      "minSelecciones": 0,
++      "maxSelecciones": 3,
++      "etiquetaBotonContinuar": "Clasificar diagnostico",
++      "nodoSiguienteClave": "clasificacion_diagnostica",
++      "opciones": [
++        {
++          "valor": "hemocultivo_positivo",
++          "etiqueta": "Hemocultivo positivo",
++          "descripcion": "Hay aislamiento en sangre.",
++          "nodoDestinoClave": ""
++        },
++        {
++          "valor": "beta_d_glucano_positivo",
++          "etiqueta": "Beta-D-glucano positivo",
++          "descripcion": "Biomarcador compatible con candidiasis invasiva.",
++          "nodoDestinoClave": ""
++        },
++        {
++          "valor": "pcr_positiva",
++          "etiqueta": "PCR positiva",
++          "descripcion": "Amplificacion molecular positiva para Candida spp.",
++          "nodoDestinoClave": ""
++        }
++      ]
++    },
++    {
++      "type": "computed",
++      "clave": "clasificacion_diagnostica",
++      "nombre": "Clasificacion diagnostica",
++      "descripcion": "Convierte las pruebas cargadas en probable, confirmada o descartada.",
++      "ordenVisual": 5,
++      "posicion": { "x": 1272, "y": 72 },
++      "esTerminal": false,
++      "nodoSiguienteClave": "decision_diagnostica",
++      "asignaciones": [
++        {
++          "nombreVariable": "diagnostic_status",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "descartada",
++          "descripcion": "Estado diagnostico por defecto.",
++          "orden": 1
++        },
++        {
++          "nombreVariable": "diagnostic_status",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "probable",
++          "descripcion": "Candidemia probable por biomarcador o PCR con riesgo clinico relevante.",
++          "orden": 2,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              {
++                "kind": "predicate",
++                "operacion": "context_gte",
++                "nodoClave": "",
++                "variableContexto": "risk_score",
++                "valor": "1",
++                "valores": [],
++                "valorNumerico": 1,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "group",
++                "operador": "or",
++                "condiciones": [
++                  {
++                    "kind": "predicate",
++                    "operacion": "response_includes",
++                    "nodoClave": "evidencia_diagnostica",
++                    "variableContexto": "",
++                    "valor": "beta_d_glucano_positivo",
++                    "valores": [],
++                    "valorNumerico": null,
++                    "valorBooleano": null,
++                    "valorFecha": null
++                  },
++                  {
++                    "kind": "predicate",
++                    "operacion": "response_includes",
++                    "nodoClave": "evidencia_diagnostica",
++                    "variableContexto": "",
++                    "valor": "pcr_positiva",
++                    "valores": [],
++                    "valorNumerico": null,
++                    "valorBooleano": null,
++                    "valorFecha": null
++                  }
++                ]
++              }
++            ]
++          }
++        },
++        {
++          "nombreVariable": "diagnostic_status",
++          "tipo": "string",
++          "operacion": "set",
++          "valor": "confirmada",
++          "descripcion": "Confirmacion microbiologica por hemocultivo.",
++          "orden": 3,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_includes",
++            "nodoClave": "evidencia_diagnostica",
++            "variableContexto": "",
++            "valor": "hemocultivo_positivo",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        }
++      ]
++    },
++    {
++      "type": "decision",
++      "clave": "decision_diagnostica",
++      "nombre": "Decision diagnostica",
++      "descripcion": "Rutea segun clasificacion diagnostica.",
++      "ordenVisual": 6,
++      "posicion": { "x": 1572, "y": 72 },
++      "esTerminal": false,
++      "nodoDestinoPorDefectoClave": "candidemia_descartada",
++      "reglas": [
++        {
++          "prioridad": 1,
++          "descripcion": "Candidemia confirmada",
++          "nodoDestinoClave": "candidemia_confirmada",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_equals",
++            "nodoClave": "",
++            "variableContexto": "diagnostic_status",
++            "valor": "confirmada",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "prioridad": 2,
++          "descripcion": "Candidemia probable",
++          "nodoDestinoClave": "candidemia_probable",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_equals",
++            "nodoClave": "",
++            "variableContexto": "diagnostic_status",
++            "valor": "probable",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        }
++      ]
++    },
++    {
++      "type": "info",
++      "clave": "candidemia_descartada",
++      "nombre": "Candidemia descartada",
++      "descripcion": "Salida si la evidencia actual no apoya candidemia.",
++      "ordenVisual": 7,
++      "posicion": { "x": 1872, "y": 72 },
++      "esTerminal": true,
++      "titulo": "Candidemia descartada con la informacion actual",
++      "subtitulo": "Reevalua si aparecen nuevos cultivos, biomarcadores o mayor sospecha clinica.",
++      "bloques": [
++        {
++          "tipo": "texto",
++          "contenido": "Con la combinacion actual de factores de riesgo y pruebas, el algoritmo no clasifica el caso como candidemia probable o confirmada.",
++          "orden": 1
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Si la sospecha clinica persiste, repite estudios y busca otras causas infecciosas o no infecciosas.",
++          "orden": 2
++        }
++      ],
++      "accion": {
++        "etiqueta": "Finalizar",
++        "accion": "finish",
++        "nodoDestinoClave": ""
++      }
++    },
++    {
++      "type": "info",
++      "clave": "candidemia_probable",
++      "nombre": "Candidemia probable",
++      "descripcion": "Salida intermedia para iniciar evaluacion terapeutica.",
++      "ordenVisual": 8,
++      "posicion": { "x": 1872, "y": 272 },
++      "esTerminal": false,
++      "titulo": "Probable candidemia",
++      "subtitulo": "Existe soporte no cultural con riesgo clinico suficiente para mantener alta sospecha.",
++      "bloques": [
++        {
++          "tipo": "texto",
++          "contenido": "Valora tratamiento empirico si el paciente esta inestable o el riesgo clinico es moderado-alto.",
++          "orden": 1
++        }
++      ],
++      "accion": {
++        "etiqueta": "Definir tratamiento inicial",
++        "accion": "next",
++        "nodoDestinoClave": "estado_clinico_inicial"
++      }
++    },
++    {
++      "type": "info",
++      "clave": "candidemia_confirmada",
++      "nombre": "Candidemia confirmada",
++      "descripcion": "Salida intermedia para seleccionar tratamiento.",
++      "ordenVisual": 9,
++      "posicion": { "x": 1872, "y": 472 },
++      "esTerminal": false,
++      "titulo": "Candidemia confirmada",
++      "subtitulo": "Existe aislamiento en sangre compatible con Candida spp.",
++      "bloques": [
++        {
++          "tipo": "texto",
++          "contenido": "Define el tratamiento inicial segun estabilidad clinica, especie disponible y exposicion previa a azoles.",
++          "orden": 1
++        }
++      ],
++      "accion": {
++        "etiqueta": "Definir tratamiento inicial",
++        "accion": "next",
++        "nodoDestinoClave": "estado_clinico_inicial"
++      }
++    },
++    {
++      "type": "single_choice",
++      "clave": "estado_clinico_inicial",
++      "nombre": "Estado clinico",
++      "descripcion": "Define la estabilidad inicial del paciente.",
++      "ordenVisual": 10,
++      "posicion": { "x": 2172, "y": 372 },
++      "esTerminal": false,
++      "tituloPregunta": "Cual es el estado clinico actual del paciente?",
++      "textoAyuda": "La inestabilidad favorece inicio con equinocandina.",
++      "etiquetaBotonContinuar": "Siguiente",
++      "opciones": [
++        {
++          "valor": "estable",
++          "etiqueta": "Clinicamente estable",
++          "descripcion": "Sin shock ni deterioro hemodinamico manifiesto.",
++          "nodoDestinoClave": "especie_identificada"
++        },
++        {
++          "valor": "inestable",
++          "etiqueta": "Clinicamente inestable",
++          "descripcion": "Shock, deterioro hemodinamico o alto compromiso sistemico.",
++          "nodoDestinoClave": "especie_identificada"
++        }
++      ]
++    },
++    {
++      "type": "single_choice",
++      "clave": "especie_identificada",
++      "nombre": "Especie disponible",
++      "descripcion": "Permite ajustar tratamiento segun especie si ya se conoce.",
++      "ordenVisual": 11,
++      "posicion": { "x": 2472, "y": 372 },
++      "esTerminal": false,
++      "tituloPregunta": "Si esta disponible, cual es la especie identificada?",
++      "textoAyuda": "Si aun no esta disponible, selecciona la opcion correspondiente.",
++      "etiquetaBotonContinuar": "Siguiente",
++      "opciones": [
++        {
++          "valor": "no_disponible",
++          "etiqueta": "Especie no disponible",
++          "descripcion": "Aun no hay identificacion de especie.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        },
++        {
++          "valor": "candida_albicans",
++          "etiqueta": "Candida albicans",
++          "descripcion": "Especie habitualmente susceptible a fluconazol si el paciente lo permite.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        },
++        {
++          "valor": "candida_parapsilosis",
++          "etiqueta": "Candida parapsilosis",
++          "descripcion": "Puede permitir desescalamiento a fluconazol si es susceptible.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        },
++        {
++          "valor": "candida_glabrata",
++          "etiqueta": "Candida glabrata",
++          "descripcion": "Mayor probabilidad de sensibilidad reducida a azoles.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        },
++        {
++          "valor": "candida_krusei",
++          "etiqueta": "Candida krusei",
++          "descripcion": "Se considera resistente a fluconazol.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        },
++        {
++          "valor": "otra_candida",
++          "etiqueta": "Otra Candida spp.",
++          "descripcion": "Individualizar segun sensibilidad si esta disponible.",
++          "nodoDestinoClave": "exposicion_azoles_previos"
++        }
++      ]
++    },
++    {
++      "type": "boolean",
++      "clave": "exposicion_azoles_previos",
++      "nombre": "Exposicion previa a azoles",
++      "descripcion": "Determina si hubo exposicion reciente a azoles.",
++      "ordenVisual": 12,
++      "posicion": { "x": 2772, "y": 372 },
++      "esTerminal": false,
++      "tituloPregunta": "Hubo exposicion previa reciente a azoles?",
++      "textoAyuda": "La exposicion previa favorece iniciar equinocandina.",
++      "etiquetaVerdadero": "Si",
++      "etiquetaFalso": "No",
++      "valorVerdadero": "si",
++      "valorFalso": "no",
++      "nodoDestinoVerdaderoClave": "decision_tratamiento_inicial",
++      "nodoDestinoFalsoClave": "decision_tratamiento_inicial"
++    },
++    {
++      "type": "decision",
++      "clave": "decision_tratamiento_inicial",
++      "nombre": "Seleccion de tratamiento inicial",
++      "descripcion": "Decide entre equinocandina y fluconazol.",
++      "ordenVisual": 13,
++      "posicion": { "x": 3072, "y": 372 },
++      "esTerminal": false,
++      "nodoDestinoPorDefectoClave": "tratamiento_equinocandina",
++      "reglas": [
++        {
++          "prioridad": 1,
++          "descripcion": "Paciente inestable: equinocandina",
++          "nodoDestinoClave": "tratamiento_equinocandina",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_equals",
++            "nodoClave": "estado_clinico_inicial",
++            "variableContexto": "",
++            "valor": "inestable",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "prioridad": 2,
++          "descripcion": "Azoles previos: equinocandina",
++          "nodoDestinoClave": "tratamiento_equinocandina",
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_equals",
++            "nodoClave": "exposicion_azoles_previos",
++            "variableContexto": "",
++            "valor": "si",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "prioridad": 3,
++          "descripcion": "C. glabrata o C. krusei: equinocandina",
++          "nodoDestinoClave": "tratamiento_equinocandina",
++          "condicion": {
++            "kind": "group",
++            "operador": "or",
++            "condiciones": [
++              {
++                "kind": "predicate",
++                "operacion": "response_equals",
++                "nodoClave": "especie_identificada",
++                "variableContexto": "",
++                "valor": "candida_glabrata",
++                "valores": [],
++                "valorNumerico": null,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "predicate",
++                "operacion": "response_equals",
++                "nodoClave": "especie_identificada",
++                "variableContexto": "",
++                "valor": "candida_krusei",
++                "valores": [],
++                "valorNumerico": null,
++                "valorBooleano": null,
++                "valorFecha": null
++              }
++            ]
++          }
++        },
++        {
++          "prioridad": 4,
++          "descripcion": "Paciente estable, sin azoles previos y especie habitualmente sensible: fluconazol",
++          "nodoDestinoClave": "tratamiento_fluconazol",
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              {
++                "kind": "predicate",
++                "operacion": "response_equals",
++                "nodoClave": "estado_clinico_inicial",
++                "variableContexto": "",
++                "valor": "estable",
++                "valores": [],
++                "valorNumerico": null,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "predicate",
++                "operacion": "response_equals",
++                "nodoClave": "exposicion_azoles_previos",
++                "variableContexto": "",
++                "valor": "no",
++                "valores": [],
++                "valorNumerico": null,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "group",
++                "operador": "or",
++                "condiciones": [
++                  {
++                    "kind": "predicate",
++                    "operacion": "response_equals",
++                    "nodoClave": "especie_identificada",
++                    "variableContexto": "",
++                    "valor": "candida_albicans",
++                    "valores": [],
++                    "valorNumerico": null,
++                    "valorBooleano": null,
++                    "valorFecha": null
++                  },
++                  {
++                    "kind": "predicate",
++                    "operacion": "response_equals",
++                    "nodoClave": "especie_identificada",
++                    "variableContexto": "",
++                    "valor": "candida_parapsilosis",
++                    "valores": [],
++                    "valorNumerico": null,
++                    "valorBooleano": null,
++                    "valorFecha": null
++                  }
++                ]
++              }
++            ]
++          }
++        }
++      ]
++    },
++    {
++      "type": "result",
++      "clave": "tratamiento_equinocandina",
++      "nombre": "Tratamiento con equinocandina",
++      "descripcion": "Recomendacion inicial mas conservadora.",
++      "ordenVisual": 14,
++      "posicion": { "x": 3372, "y": 252 },
++      "esTerminal": false,
++      "titulo": "Tratamiento inicial recomendado: equinocandina",
++      "subtitulo": "Preferida en paciente inestable, con azoles previos o si la especie no es claramente susceptible.",
++      "bloques": [
++        {
++          "tipo": "tratamiento",
++          "contenido": "Opciones habituales: anidulafungina 200 mg IV de carga y luego 100 mg IV al dia; caspofungina 70 mg IV de carga y luego 50 mg IV al dia; micafungina 100 mg IV al dia.",
++          "orden": 1
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Mantener como terapia inicial mientras se confirma especie, sensibilidad y estabilidad clinica.",
++          "orden": 2
++        },
++        {
++          "tipo": "alerta",
++          "contenido": "Si el paciente mejora y el aislado es susceptible, puedes considerar desescalamiento posterior a fluconazol.",
++          "orden": 3
++        }
++      ],
++      "accion": {
++        "etiqueta": "Ir al manejo del foco",
++        "accion": "next",
++        "nodoDestinoClave": "manejo_foco"
++      }
++    },
++    {
++      "type": "result",
++      "clave": "tratamiento_fluconazol",
++      "nombre": "Tratamiento con fluconazol",
++      "descripcion": "Opcion para paciente seleccionado.",
++      "ordenVisual": 15,
++      "posicion": { "x": 3372, "y": 492 },
++      "esTerminal": false,
++      "titulo": "Tratamiento inicial recomendado: fluconazol",
++      "subtitulo": "Usalo solo si el paciente esta estable, sin azoles previos y con especie probablemente susceptible.",
++      "bloques": [
++        {
++          "tipo": "tratamiento",
++          "contenido": "Fluconazol 800 mg (12 mg/kg) de carga y luego 400 mg (6 mg/kg) IV o VO cada 24 horas.",
++          "orden": 1
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Revalora si aparecen inestabilidad clinica, resistencia o persistencia de hemocultivos positivos.",
++          "orden": 2
++        }
++      ],
++      "accion": {
++        "etiqueta": "Ir al manejo del foco",
++        "accion": "next",
++        "nodoDestinoClave": "manejo_foco"
++      }
++    },
++    {
++      "type": "info",
++      "clave": "manejo_foco",
++      "nombre": "Manejo del foco",
++      "descripcion": "Checklist automatica de medidas clave.",
++      "ordenVisual": 16,
++      "posicion": { "x": 3672, "y": 372 },
++      "esTerminal": false,
++      "titulo": "Manejo del foco y medidas asociadas",
++      "subtitulo": "Aplica esta lista de verificacion junto al tratamiento antifungico.",
++      "bloques": [
++        {
++          "tipo": "titulo",
++          "contenido": "Checklist sugerida",
++          "orden": 1
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Retirar el cateter venoso central tan pronto como sea seguro y factible.",
++          "orden": 2,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "response_includes",
++            "nodoClave": "factores_riesgo_candidemia",
++            "variableContexto": "",
++            "valor": "cateter_central",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Tomar hemocultivos de control cada 24-48 horas hasta documentar negativizacion.",
++          "orden": 3
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Solicitar fondo de ojo segun disponibilidad y protocolo local, especialmente en no neutropenicos.",
++          "orden": 4
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Buscar focos profundos si hay dolor, embolias, dispositivos o persistencia de cultivos positivos.",
++          "orden": 5
++        }
++      ],
++      "accion": {
++        "etiqueta": "Continuar a seguimiento",
++        "accion": "next",
++        "nodoDestinoClave": "cultivos_control_negativos"
++      }
++    },
++    {
++      "type": "boolean",
++      "clave": "cultivos_control_negativos",
++      "nombre": "Negativizacion de cultivos",
++      "descripcion": "Define si ya existen hemocultivos de control negativos.",
++      "ordenVisual": 17,
++      "posicion": { "x": 3972, "y": 372 },
++      "esTerminal": false,
++      "tituloPregunta": "Ya hay hemocultivos de control negativos?",
++      "textoAyuda": "El conteo minimo de 14 dias se cuenta desde el primer hemocultivo negativo.",
++      "etiquetaVerdadero": "Si",
++      "etiquetaFalso": "No",
++      "valorVerdadero": "si",
++      "valorFalso": "no",
++      "nodoDestinoVerdaderoClave": "dias_desde_primer_cultivo_negativo",
++      "nodoDestinoFalsoClave": "persistencia_candidemia"
++    },
++    {
++      "type": "alert",
++      "clave": "persistencia_candidemia",
++      "nombre": "Cultivos aun positivos",
++      "descripcion": "Salida cuando todavia no hay negativizacion.",
++      "ordenVisual": 18,
++      "posicion": { "x": 4272, "y": 232 },
++      "esTerminal": true,
++      "titulo": "Candidemia persistente o sin negativizacion documentada",
++      "severidad": "alta",
++      "bloques": [
++        {
++          "tipo": "alerta",
++          "contenido": "Aun no debe iniciarse el conteo final de 14 dias porque no hay primer hemocultivo negativo documentado.",
++          "orden": 1
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Mantener hemocultivos seriados hasta negativizacion.",
++          "orden": 2
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Revisar control del foco, retiro de cateter y sensibilidad del aislado.",
++          "orden": 3
++        },
++        {
++          "tipo": "bala",
++          "contenido": "Reevaluar complicaciones metastasicas y necesidad de ampliar estudio.",
++          "orden": 4
++        }
++      ],
++      "accion": {
++        "etiqueta": "Finalizar",
++        "accion": "finish",
++        "nodoDestinoClave": ""
++      }
++    },
++    {
++      "type": "numeric_input",
++      "clave": "dias_desde_primer_cultivo_negativo",
++      "nombre": "Dias desde negativizacion",
++      "descripcion": "Pide el dia actual desde el primer cultivo negativo.",
++      "ordenVisual": 19,
++      "posicion": { "x": 4272, "y": 512 },
++      "esTerminal": false,
++      "tituloPregunta": "Cuantos dias han pasado desde el primer hemocultivo negativo?",
++      "placeholder": "Ej: 7",
++      "unidad": "dias",
++      "minimo": 0,
++      "maximo": 30,
++      "paso": 1,
++      "requerido": true,
++      "etiquetaBotonContinuar": "Calcular seguimiento",
++      "nodoSiguienteClave": "calculo_seguimiento"
++    },
++    {
++      "type": "computed",
++      "clave": "calculo_seguimiento",
++      "nombre": "Calculo de seguimiento",
++      "descripcion": "Calcula dia de seguimiento y cumplimiento del minimo de tratamiento.",
++      "ordenVisual": 20,
++      "posicion": { "x": 4572, "y": 512 },
++      "esTerminal": false,
++      "nodoSiguienteClave": "seguimiento_candidemia",
++      "asignaciones": [
++        {
++          "nombreVariable": "target_days",
++          "tipo": "integer",
++          "operacion": "set",
++          "valor": "14",
++          "descripcion": "Objetivo minimo habitual de duracion.",
++          "orden": 1
++        },
++        {
++          "nombreVariable": "followup_day",
++          "tipo": "integer",
++          "operacion": "set",
++          "valor": "dias_desde_primer_cultivo_negativo",
++          "descripcion": "Dia actual desde la primera negativizacion.",
++          "orden": 2
++        },
++        {
++          "nombreVariable": "remaining_days",
++          "tipo": "integer",
++          "operacion": "set",
++          "valor": "14 - dias_desde_primer_cultivo_negativo",
++          "descripcion": "Dias restantes para el minimo de 14 dias.",
++          "orden": 3
++        },
++        {
++          "nombreVariable": "treatment_complete",
++          "tipo": "boolean",
++          "operacion": "set",
++          "valor": "false",
++          "descripcion": "Por defecto aun no completa el minimo.",
++          "orden": 4
++        },
++        {
++          "nombreVariable": "treatment_complete",
++          "tipo": "boolean",
++          "operacion": "set",
++          "valor": "true",
++          "descripcion": "Marca cumplimiento del minimo de duracion.",
++          "orden": 5,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_gte",
++            "nodoClave": "",
++            "variableContexto": "followup_day",
++            "valor": "14",
++            "valores": [],
++            "valorNumerico": 14,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        }
++      ]
++    },
++    {
++      "type": "result",
++      "clave": "seguimiento_candidemia",
++      "nombre": "Seguimiento y duracion",
++      "descripcion": "Muestra el dia actual dentro del minimo de 14 dias.",
++      "ordenVisual": 21,
++      "posicion": { "x": 4872, "y": 512 },
++      "esTerminal": true,
++      "titulo": "Seguimiento de tratamiento",
++      "subtitulo": "Conteo orientativo desde el primer hemocultivo negativo documentado.",
++      "bloques": [
++        {
++          "tipo": "texto",
++          "contenido": "Regla orientativa: mantener tratamiento al menos 14 dias desde el primer hemocultivo negativo, con mejoria clinica y foco controlado.",
++          "orden": 1
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 0 de 14: hoy corresponde al primer hemocultivo negativo documentado.",
++          "orden": 2,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              {
++                "kind": "predicate",
++                "operacion": "context_gte",
++                "nodoClave": "",
++                "variableContexto": "followup_day",
++                "valor": "0",
++                "valores": [],
++                "valorNumerico": 0,
++                "valorBooleano": null,
++                "valorFecha": null
++              },
++              {
++                "kind": "predicate",
++                "operacion": "context_lte",
++                "nodoClave": "",
++                "variableContexto": "followup_day",
++                "valor": "0",
++                "valores": [],
++                "valorNumerico": 0,
++                "valorBooleano": null,
++                "valorFecha": null
++              }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 1 de 14: continua tratamiento y control del foco.",
++          "orden": 3,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "1", "valores": [], "valorNumerico": 1, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "1", "valores": [], "valorNumerico": 1, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 2 de 14: continua antifungico y control microbiologico.",
++          "orden": 4,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "2", "valores": [], "valorNumerico": 2, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "2", "valores": [], "valorNumerico": 2, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 3 de 14: documenta evolucion clinica y control del foco.",
++          "orden": 5,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "3", "valores": [], "valorNumerico": 3, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "3", "valores": [], "valorNumerico": 3, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 4 de 14: mantener terapia y reevaluar focos profundos si hace falta.",
++          "orden": 6,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "4", "valores": [], "valorNumerico": 4, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "4", "valores": [], "valorNumerico": 4, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 5 de 14: continua seguimiento clinico y microbiologico.",
++          "orden": 7,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "5", "valores": [], "valorNumerico": 5, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "5", "valores": [], "valorNumerico": 5, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 6 de 14: mantener el plan y vigilar respuesta clinica.",
++          "orden": 8,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "6", "valores": [], "valorNumerico": 6, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "6", "valores": [], "valorNumerico": 6, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 7 de 14: mitad del recorrido minimo recomendado.",
++          "orden": 9,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "7", "valores": [], "valorNumerico": 7, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "7", "valores": [], "valorNumerico": 7, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 8 de 14: continuar tratamiento y confirmar estabilidad sostenida.",
++          "orden": 10,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "8", "valores": [], "valorNumerico": 8, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "8", "valores": [], "valorNumerico": 8, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 9 de 14: mantener plan y control de complicaciones.",
++          "orden": 11,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "9", "valores": [], "valorNumerico": 9, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "9", "valores": [], "valorNumerico": 9, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 10 de 14: continua hasta completar la duracion minima.",
++          "orden": 12,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "10", "valores": [], "valorNumerico": 10, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "10", "valores": [], "valorNumerico": 10, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 11 de 14: la terapia aun no completa el minimo recomendado.",
++          "orden": 13,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "11", "valores": [], "valorNumerico": 11, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "11", "valores": [], "valorNumerico": 11, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 12 de 14: sostener tratamiento, control del foco y seguimiento clinico.",
++          "orden": 14,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "12", "valores": [], "valorNumerico": 12, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "12", "valores": [], "valorNumerico": 12, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "texto",
++          "contenido": "Dia 13 de 14: estas a un dia del minimo habitual recomendado.",
++          "orden": 15,
++          "condicion": {
++            "kind": "group",
++            "operador": "and",
++            "condiciones": [
++              { "kind": "predicate", "operacion": "context_gte", "nodoClave": "", "variableContexto": "followup_day", "valor": "13", "valores": [], "valorNumerico": 13, "valorBooleano": null, "valorFecha": null },
++              { "kind": "predicate", "operacion": "context_lte", "nodoClave": "", "variableContexto": "followup_day", "valor": "13", "valores": [], "valorNumerico": 13, "valorBooleano": null, "valorFecha": null }
++            ]
++          }
++        },
++        {
++          "tipo": "tratamiento",
++          "contenido": "Dia 14 de 14 o mas: se alcanzo el minimo habitual de duracion; confirma mejoria clinica y foco controlado antes de suspender.",
++          "orden": 16,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_gte",
++            "nodoClave": "",
++            "variableContexto": "followup_day",
++            "valor": "14",
++            "valores": [],
++            "valorNumerico": 14,
++            "valorBooleano": null,
++            "valorFecha": null
++          }
++        },
++        {
++          "tipo": "alerta",
++          "contenido": "Aun no se completa el minimo de 14 dias desde la primera negativizacion documentada.",
++          "orden": 17,
++          "condicion": {
++            "kind": "predicate",
++            "operacion": "context_not_equals",
++            "nodoClave": "",
++            "variableContexto": "treatment_complete",
++            "valor": "true",
++            "valores": [],
++            "valorNumerico": null,
++            "valorBooleano": true,
++            "valorFecha": null
++          }
++        }
++      ],
++      "accion": {
++        "etiqueta": "Finalizar",
++        "accion": "finish",
++        "nodoDestinoClave": ""
++      }
++    }
++  ]
++}

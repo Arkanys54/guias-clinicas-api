@@ -1,0 +1,331 @@
+{
+  "clave": "vvc-clasificacion-tratamiento",
+  "nombre": "VVC Clasificacion y Tratamiento",
+  "descripcion": "Ejemplo base de algoritmo clinico para vulvovaginitis candidiasica.",
+  "versionClave": "v1",
+  "numeroVersion": 1,
+  "estado": "publicado",
+  "categoriaClave": "ginecologia",
+  "evidenciaRef": "Guia VVC de referencia institucional",
+  "nodoInicioClave": "triage_vvc",
+  "variablesIniciales": [],
+  "nodos": [
+    {
+      "type": "single_choice",
+      "clave": "triage_vvc",
+      "nombre": "Triage inicial",
+      "tituloPregunta": "La presentacion clinica sugiere vulvovaginitis candidiasica?",
+      "textoAyuda": "Selecciona la opcion que mejor describa la sospecha clinica.",
+      "etiquetaBotonContinuar": "Siguiente",
+      "opciones": [
+        {
+          "valor": "si",
+          "etiqueta": "Si",
+          "descripcion": "La sospecha clinica es alta.",
+          "color": "#0F766E",
+          "nodoDestinoClave": "confirmacion_diagnostica"
+        },
+        {
+          "valor": "duda",
+          "etiqueta": "No estoy seguro",
+          "descripcion": "Se requiere confirmar con hallazgos adicionales.",
+          "color": "#B45309",
+          "nodoDestinoClave": "confirmacion_diagnostica"
+        },
+        {
+          "valor": "no",
+          "etiqueta": "No",
+          "descripcion": "El cuadro no es compatible con VVC.",
+          "color": "#BE123C",
+          "nodoDestinoClave": "no_vvc"
+        }
+      ]
+    },
+    {
+      "type": "single_choice",
+      "clave": "confirmacion_diagnostica",
+      "nombre": "Confirmacion diagnostica",
+      "tituloPregunta": "Cual es el principal soporte diagnostico?",
+      "textoAyuda": "Selecciona la evidencia disponible en este momento.",
+      "etiquetaBotonContinuar": "Siguiente",
+      "opciones": [
+        {
+          "valor": "clinica_tipica",
+          "etiqueta": "Clinica tipica",
+          "descripcion": "Sintomas y signos compatibles sin prueba de laboratorio.",
+          "nodoDestinoClave": "factores_complicacion"
+        },
+        {
+          "valor": "microscopia",
+          "etiqueta": "Microscopia positiva",
+          "descripcion": "Se observaron levaduras o pseudohifas.",
+          "nodoDestinoClave": "factores_complicacion"
+        },
+        {
+          "valor": "cultivo_pos",
+          "etiqueta": "Cultivo positivo",
+          "descripcion": "Existe confirmacion microbiologica.",
+          "nodoDestinoClave": "factores_complicacion"
+        }
+      ]
+    },
+    {
+      "type": "multi_choice",
+      "clave": "factores_complicacion",
+      "nombre": "Factores de complicacion",
+      "tituloPregunta": "Marca los factores presentes",
+      "textoAyuda": "Si no hay ninguno, puedes continuar sin seleccionar opciones.",
+      "permiteSinSeleccion": true,
+      "minSelecciones": 0,
+      "etiquetaBotonContinuar": "Siguiente",
+      "nodoSiguienteClave": "calcular_contexto_vvc",
+      "opciones": [
+        {
+          "valor": "recurrente",
+          "etiqueta": "VVC recurrente"
+        },
+        {
+          "valor": "embarazo",
+          "etiqueta": "Embarazo"
+        },
+        {
+          "valor": "nonalbicans",
+          "etiqueta": "Sospecha de candida no albicans"
+        },
+        {
+          "valor": "inmunosupresion",
+          "etiqueta": "Inmunosupresion"
+        },
+        {
+          "valor": "falla_azoles",
+          "etiqueta": "Falla previa a azoles"
+        }
+      ]
+    },
+    {
+      "type": "computed",
+      "clave": "calcular_contexto_vvc",
+      "nombre": "Calcular contexto clinico",
+      "nodoSiguienteClave": "decision_clasificacion",
+      "asignaciones": [
+        {
+          "nombreVariable": "es_complicada",
+          "tipo": "boolean",
+          "operacion": "set",
+          "valor": "true",
+          "descripcion": "Determina si el caso debe manejarse como VVC complicada.",
+          "condicion": {
+            "kind": "group",
+            "operador": "or",
+            "condiciones": [
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "recurrente"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "embarazo"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "nonalbicans"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "inmunosupresion"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "falla_azoles"
+              }
+            ]
+          }
+        },
+        {
+          "nombreVariable": "requiere_cultivo",
+          "tipo": "boolean",
+          "operacion": "set",
+          "valor": "true",
+          "descripcion": "Sugiere cuando conviene cultivo o sensibilidad.",
+          "condicion": {
+            "kind": "group",
+            "operador": "or",
+            "condiciones": [
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "recurrente"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "nonalbicans"
+              },
+              {
+                "kind": "predicate",
+                "operacion": "response_includes",
+                "nodoClave": "factores_complicacion",
+                "valor": "falla_azoles"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "decision",
+      "clave": "decision_clasificacion",
+      "nombre": "Clasificacion automatica",
+      "nodoDestinoPorDefectoClave": "resultado_no_complicada",
+      "reglas": [
+        {
+          "prioridad": 1,
+          "descripcion": "Si el contexto marca caso complicado, ir al manejo complicado.",
+          "nodoDestinoClave": "resultado_complicada",
+          "condicion": {
+            "kind": "predicate",
+            "operacion": "context_equals",
+            "variableContexto": "es_complicada",
+            "valor": "true"
+          }
+        }
+      ]
+    },
+    {
+      "type": "info",
+      "clave": "no_vvc",
+      "nombre": "No compatible con VVC",
+      "esTerminal": true,
+      "titulo": "Cuadro no compatible con VVC",
+      "subtitulo": "Considera otras causas de vaginitis o vulvovaginitis.",
+      "bloques": [
+        {
+          "tipo": "texto",
+          "contenido": "Revalora diagnosticos diferenciales como vaginosis bacteriana, tricomoniasis, dermatitis o ITS."
+        },
+        {
+          "tipo": "bala",
+          "contenido": "Solicita estudios complementarios si persiste la duda."
+        }
+      ],
+      "accion": {
+        "etiqueta": "Finalizar",
+        "accion": "finish"
+      }
+    },
+    {
+      "type": "result",
+      "clave": "resultado_no_complicada",
+      "nombre": "Tratamiento VVC no complicada",
+      "titulo": "VVC no complicada",
+      "subtitulo": "Tratamiento empirico o dirigido segun disponibilidad.",
+      "bloques": [
+        {
+          "tipo": "titulo",
+          "contenido": "Manejo sugerido"
+        },
+        {
+          "tipo": "tratamiento",
+          "contenido": "Considera azol topico o fluconazol dosis unica si no hay contraindicaciones."
+        },
+        {
+          "tipo": "alerta",
+          "contenido": "Evita fluconazol sistemico en embarazo sin validacion local.",
+          "condicion": {
+            "kind": "predicate",
+            "operacion": "response_includes",
+            "nodoClave": "factores_complicacion",
+            "valor": "embarazo"
+          }
+        }
+      ],
+      "accion": {
+        "etiqueta": "Ver cultivo y seguimiento",
+        "accion": "next",
+        "nodoDestinoClave": "cultivo_y_seguimiento"
+      }
+    },
+    {
+      "type": "result",
+      "clave": "resultado_complicada",
+      "nombre": "Tratamiento VVC complicada",
+      "titulo": "VVC complicada",
+      "subtitulo": "Se recomienda manejo escalado y reevaluacion.",
+      "bloques": [
+        {
+          "tipo": "titulo",
+          "contenido": "Manejo sugerido"
+        },
+        {
+          "tipo": "tratamiento",
+          "contenido": "Individualiza tratamiento segun embarazo, recurrencia, respuesta previa y sospecha microbiologica."
+        },
+        {
+          "tipo": "bala",
+          "contenido": "Si hay recurrencia, considera esquema extendido y plan de mantenimiento.",
+          "condicion": {
+            "kind": "predicate",
+            "operacion": "response_includes",
+            "nodoClave": "factores_complicacion",
+            "valor": "recurrente"
+          }
+        },
+        {
+          "tipo": "bala",
+          "contenido": "Si sospechas candida no albicans, prioriza confirmacion microbiologica.",
+          "condicion": {
+            "kind": "predicate",
+            "operacion": "response_includes",
+            "nodoClave": "factores_complicacion",
+            "valor": "nonalbicans"
+          }
+        }
+      ],
+      "accion": {
+        "etiqueta": "Ver cultivo y seguimiento",
+        "accion": "next",
+        "nodoDestinoClave": "cultivo_y_seguimiento"
+      }
+    },
+    {
+      "type": "result",
+      "clave": "cultivo_y_seguimiento",
+      "nombre": "Cultivo y seguimiento",
+      "esTerminal": true,
+      "titulo": "Cultivo, sensibilidad y seguimiento",
+      "subtitulo": "Paso final del algoritmo de ejemplo.",
+      "bloques": [
+        {
+          "tipo": "texto",
+          "contenido": "Considera cultivo cuando la evolucion sea atipica, recurrente o refractaria."
+        },
+        {
+          "tipo": "alerta",
+          "contenido": "La sensibilidad antifungica puede orientar cambios de terapia.",
+          "condicion": {
+            "kind": "predicate",
+            "operacion": "context_equals",
+            "variableContexto": "requiere_cultivo",
+            "valor": "true"
+          }
+        }
+      ],
+      "accion": {
+        "etiqueta": "Finalizar",
+        "accion": "finish"
+      }
+    }
+  ]
+}

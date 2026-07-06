@@ -1,0 +1,8 @@
+bin/
+obj/
+bin-codex/
+bin-temp-verificacion/
+.vs/
+*.user
+appsettings.Development.json
+appsettings.Production.json

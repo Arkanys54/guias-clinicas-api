@@ -1,0 +1,254 @@
+
+===== SECTION 1 =====
+3.3.7 Summary of evidence and recommendations for the management of ABU 15
+ 3.4 Cystitis     15
+  3.4.1 Introduction   15
+  3.4.2 Epidemiology, aetiology and pathophysiology 15
+  3.4.3 Diagnostic evaluation   15
+   3.4.3.1 Clinical diagnosis  15
+   3.4.3.2 Differential diagnosis  16
+   3.4.3.3 Laboratory diagnosis  16
+   3.4.3.4  Summary of evidence and recommendations for the diagnostic 
+evaluation of cystitis  16
+
+===== PAGE 3 =====
+3
+
+===== SECTION 2 =====
+3.4.4.1.4  Summary of evidence and recommendations for non-
+antibiotic management of cystitis 19
+   3.4.4.2 Antibiotic treatment  19
+   3.4.4.3 Cystitis with risk factors  20
+    3.4.4.3.1 Cystitis in pregnancy 20
+    3.4.4.3.2 Renal insufficiency 20
+   3.4.4.4 Cystitis in men  20
+   3.4.4.5  Summary of evidence and recommendations for antimicrobial 
+therapy for cystitis  20
+  3.4.5 Follow-up    21
+ 3.5 Recurrent cystitis    21
+  3.5.1 Introduction   21
+  3.5.2 Diagnostic evaluation   21
+  3.5.3 Disease management and follow-up  22
+   3.5.3.1 Evidence Summary  22
+   3.5.3.2 Behavioural modifications  22
+   3.5.3.3 Non-antimicrobial prophylaxis 22
+    3.5.3.3.1 Hormonal replacement 22
+    3.5.3.3.2 Immunomodulation 22
+    3.5.3.3.3 Prophylaxis with probiotics (Lactobacillus spp.) 23
+    3.5.3.3.4 Prophylaxis with cranberry 23
+    3.5.3.3.5 Prophylaxis with D-mannose 23
+    3.5.3.3.6 Endovesical instillation 23
+    3.5.3.3.7 Methenamine hippurate 24
+   3.5.3.4 Antimicrobials for preventing recurrent cystitis 24
+    3.5.3.4.1  Continuous low-dose antimicrobial prophylaxis and 
+post-coital prophylaxis 24
+    3.5.3.4.2 Self-diagnosis and self-treatment 24
+  3.5.4  Summary of evidence and recommendations for the diagnostic evaluation and 
+treatment of recurrent cystitis  24
+ 3.6 Pyelonephritis    26
+  3.6.1 Diagnostic evaluation   26
+   3.6.1.1 Clinical diagnosis  26
+   3.6.1.2 Differential diagnosis  26
+   3.6.1.3 Laboratory diagnosis  26
+   3.6.1.4 Imaging diagnosis  26
+  3.6.2  Summary of evidence and recommendations for the diagnostic evaluation of 
+pyelonephritis   26
+  3.6.3 Disease management   26
+   3.6.3.1 Outpatient treatment  26
+   3.6.3.2 Inpatient treatment  27
+   3.6.3.3  Summary of evidence and recommendations for the treatment of 
+pyelonephritis  27
+  3.6.4 Follow-up    29
+ 3.7 Systemic urinary tract infections   29
+  3.7.1 Introduction   29
+  3.7.2 Diagnostic evaluation   29
+   3.7.2.1 Clinical presentation  29
+   3.7.2.2 Urinalysis and urine culture  29
+   3.7.2.3 Pregnancy testing  29
+   3.7.2.4 Routine blood tests and blood cultures 30
+   3.7.2.5 Imaging   30
+  3.7.3 General principles of systemic UTI treatment 30
+   3.7.3.1 Choice of antimicrobials  30
+    3.7.3.1.1 Empiric antimicrobial therapy  30
+
+===== PAGE 4 =====
+
+===== SECTION 3 =====
+3.7.4 Summary of evidence and recommendations for the treatment of systemic UTIs 31
+ 3.8 Catheter-associated UTIs   32
+  3.8.1 Introduction   32
+  3.8.2 Epidemiology, aetiology and pathophysiology 32
+  3.8.3 Diagnostic evaluation   32
+   3.8.3.1 Clinical diagnosis  32
+   3.8.3.2 Laboratory diagnosis  32
+   3.8.3.3  Summary of evidence table and recommendations for diagnostic 
+evaluation of CA-UTI  32
+  3.8.4 Disease management   33
+   3.8.4.1 Limiting catheterisation and appropriate catheter discontinuation 33
+   3.8.4.2 Urethral cleaning and chlorhexidine bathing 33
+   3.8.4.3 Alternatives to indwelling urethral catheterisation 33
+   3.8.4.4 Impregnated or coated catheters 33
+   3.8.4.5 Antibiotic prophylaxis for catheter removal or insertion 34
+   3.8.4.6 Antibiotic prophylaxis for intermittent self-catheterisation (ISC) 34
+   3.8.4.7 Antimicrobial treatment for suspected CAUTI 34
+   3.8.4.8 Recommendations for disease management and prevention of CA-UTI 34
+ 3.9 Urosepsis    35
+  3.9.1 Introduction   35
+  3.9.2 Epidemiology, aetiology and pathophysiology 35
+  3.9.3 Diagnostic evaluation   36
+  3.9.4 Physiology and biochemical markers  36
+   3.9.4.1 Cytokines as markers of the septic response 36
+   3.9.4.2 Biochemical markers  36
+  3.9.5 Disease management   37
+   3.9.5.1 Prevention   37
+    3.9.5.1.1 Preventive measures of proven or probable efficacy 37
+    3.9.5.1.2 Appropriate peri-operative antimicrobial prophylaxis 37
+   3.9.5.2 Treatment   37
+    3.9.5.2.1 Antimicrobial therapy 37
+    3.9.5.2.2 Source control 37
+    3.9.5.2.3 Adjunctive measures 37
+   3.9.5.3  Summary of evidence and recommendations for the diagnosis and 
+treatment of urosepsis  38
+ 3.10 Urethritis    39
+  3.10.1 Introduction   39
+  3.10.2 Epidemiology, aetiology and pathogenesis 39
+  3.10.3 Diagnostic evaluation    40
+  3.10.4 Urethral swab, urinalysis, NAAT   40
+  3.10.5 Disease management   40
+   3.10.5.1 Suspected gonococcal urethritis 40
+   3.10.5.2 Suspected non-gonococcal urethritis  40
+   3.10.5.3 Gonococcal urethritis  41
+   3.10.5.4 Non-gonococcal urethritis  41
+    3.10.5.4.1 Chlamydia trachomatis 41
+    3.10.5.4.2 Mycoplasma genitalium 41
+    3.10.5.4.3 Mycoplasma hominis and Ureaplasma spp. 41
+    3.10.5.4.4 Trichomonas vaginalis 41
+  3.10.6 Follow-up    41
+  3.10.7  Summary of evidence and recommendations for the diagnostic evaluation 
+and antimicrobial treatment of urethritis 42
+
+===== PAGE 5 =====
+5
+
+===== SECTION 4 =====
+3.11.4.8  Summary of evidence and recommendations for the diagnosis of 
+bacterial prostatitis  46
+  3.11.5 Disease management   46
+   3.11.5.1 Antimicrobials  46
+   3.11.5.2 Intraprostatic injection of antimicrobials 46
+   3.11.5.3 Combined treatments   47
+   3.11.5.4 Drainage and surgery  47
+   3.11.5.5  Summary of evidence and recommendations for the disease 
+management of bacterial prostatitis 47
+  3.11.6 Follow-up    48
+ 3.12 Acute Infective Epididymitis   48
+  3.12.1 Epidemiology, Aetiology and Pathophysiology 48
+  3.12.2 Diagnostic Evaluation   48
+  3.12.3 Disease Management   48
+  3.12.4 Evidence Summary   49
+  3.12.5 Screening    49
+  3.12.6  Summary of evidence and recommendations for the diagnosis and treatment of 
+acute infective epididymitis  49
+ 3.13 Fournier’s Gangrene (Necrotising fasciitis of the perineum and external genitalia) 51
+  3.13.1 Epidemiology, Aetiology and Pathophysiology 51
+  3.13.2 Diagnostic Evaluation   51
+  3.13.3 Disease Management   51
+  3.13.4 Evidence Summary   51
+  3.13.5  Summary of evidence and recommendations for the disease management of
+
+===== SECTION 5 =====
+3.14.6.3  Summary of evidence and recommendations for the treatment of 
+anogenital warts  54
+  3.14.7 Circumcision for reduction of HPV prevalence 54
+  3.14.8 Therapeutic vaccination  55
+  3.14.9 Prophylactic vaccination  55
+ 3.15 Herpes Simplex Virus    57
+  3.15.1 Epidemiology, Aetiology and Pathogenesis 57
+  3.15.2 Diagnostic    57
+  3.15.3 Disease Management   57
+
+===== PAGE 6 =====
+
+===== SECTION 6 =====
+3.16.5  Summary of evidence and recommendations for the diagnosis and treatment 
+of GUTB    61
+ 3.17 Peri-Procedural Antibiotic Prophylaxis  62
+  3.17.1 General Principles   62
+   3.17.1.1 Definition of infectious complications 62
+   3.17.1.2 Non-antibiotic measures for asepsis 62
+   3.17.1.3 Detection of bacteriuria prior to urological procedures 62
+   3.17.1.4 Choice of agent  63
+  3.17.2 Specific procedures and evidence question 63
+   3.17.2.1 Urodynamics  63
+   3.17.2.2 Cystoscopy   63
+   3.17.2.3 Interventions for urinary stone treatment 63
+    3.17.2.3.1 Extracorporeal shockwave lithotripsy 63
+    3.17.2.3.2 Ureteroscopy  64
+    3.17.2.3.3 Percutaneous neprolithotomy (PNL) 64
+   3.17.2.4 Transurethral resection of the prostate 64
+   3.17.2.5 Transurethral resection of the bladder 65
+   3.17.2.6 Midurethral slings  65
+   3.17.2.7 Renal tumour ablation  65
+   3.17.2.8 Prostate biopsy  65
+    3.17.2.8.1 Transperineal prostate biopsy 65
+    3.17.2.8.2 Transrectal prostate biopsy 65
+  3.17.3  Summary of evidence and recommendations for peri-procedural antibiotic 
+prophylaxis   66
+4. REFERENCES      70
+5. CONFLICT OF INTEREST    101
+6. CITATION INFORMATION    102
+7. COPYRIGHT AND TERMS OF USE   102
+
+===== PAGE 7 =====
+7
+
+===== SECTION 7 =====
+3.3.7 Summary  of evidence and recommendations for the management of ABU
+
+===== SECTION 8 =====
+3.4.3.4 Summary of evidence and recommendations for the diagnostic evaluation of cystitis
+
+===== SECTION 9 =====
+3.5.4 Summary of evidence and recommendations for the diagnostic evaluation and treatment of recurrent 
+cystitis
+
+===== SECTION 10 =====
+3.6.2 Summary of evidence and recommendations for the diagnostic evaluation of pyelonephritis
+
+===== SECTION 11 =====
+3.6.3.3 Summary of evidence and recommendations for the treatment of pyelonephritis
+
+===== SECTION 12 =====
+3.7.4 Summary of evidence and recommendations for the treatment of systemic UTIs
+
+===== SECTION 13 =====
+3.8.3.3 Summary of evidence table and recommendations for diagnostic evaluation of CA-UTI
+
+===== SECTION 14 =====
+3.9.5.3 Summary of evidence and recommendations for the diagnosis and treatment of urosepsis
+
+===== SECTION 15 =====
+3.10.7 Summary of evidence and recommendations for the diagnostic evaluation and antimicrobial 
+treatment of urethritis
+
+===== SECTION 16 =====
+3.11.4.8 Summary of evidence and recommendations for the diagnosis of bacterial prostatitis
+
+===== SECTION 17 =====
+3.11.5.5 Summary of evidence and recommendations for the disease management of bacterial prostatitis
+
+===== SECTION 18 =====
+3.12.6 Summary of evidence and recommendations for the diagnosis and treatment of acute infective 
+epididymitis
+
+===== SECTION 19 =====
+3.13.5 Summary of evidence and recommendations for the disease management of Fournier’s Gangrene
+
+===== SECTION 20 =====
+3.14.6.3 Summary of evidence and recommendations for the treatment of anogenital warts
+
+===== SECTION 21 =====
+3.16.5 Summary of evidence and recommendations for the diagnosis and treatment of GUTB
+
+===== SECTION 22 =====
+3.17.3 Summary of evidence and recommendations for peri-procedural antibiotic prophylaxis
